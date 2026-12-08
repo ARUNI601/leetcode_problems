@@ -8,7 +8,7 @@ class Solution {
         }
         while(t>0)
         {
-            rev=(rev*10)+(t%10);
+            rev=rev*10+t%10;
             t/=10;
         }
         return rev==x;
