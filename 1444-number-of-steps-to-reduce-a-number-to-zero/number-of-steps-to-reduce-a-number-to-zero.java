@@ -6,13 +6,12 @@ class Solution {
             if(num%2==0)
             {
                 num/=2;
-                st++;
             }
             else
             {
                 num-=1;
-                st++;
             }
+            st++;
         }
         return st;
     }
