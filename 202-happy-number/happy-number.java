@@ -1,8 +1,5 @@
 class Solution {
     public boolean isHappy(int n) {
-        if(n==1 || n==7){
-            return true;
-        }
         int res=n,r=0;
         while(res!=1 && res!=4)
         {
@@ -15,10 +12,6 @@ class Solution {
             }
             n=res;
         }
-        if(res==1)
-        {
-            return true;
-        } 
-        return false;  
+        return res==1; 
     }
 }
