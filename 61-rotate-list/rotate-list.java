@@ -1,20 +1,7 @@
-/**
- * Definition for singly-linked list.
- * public class ListNode {
- *     int val;
- *     ListNode next;
- *     ListNode() {}
- *     ListNode(int val) { this.val = val; }
- *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
- * }
- */
+
 class Solution {
     public ListNode rotateRight(ListNode head, int k) {
-        if(head==null)
-        {
-            return head;
-        }
-        else if(head.next==null)
+        if(head == null || head.next == null)
         {
             return head;
         }
@@ -26,20 +13,23 @@ class Solution {
             temp = temp.next;
         }
         k = k % n;
-        while(k>0)
+        if(k == 0)
         {
-            ListNode last=head;
-            ListNode prev=null;
-            while(last.next!=null)
-            {
-                prev=last;
-                last=last.next;
-            }
-            prev.next=null;
-            last.next=head;
-            head=last;
-            k--;
+            return head;
         }
+        temp=head;
+        while(temp.next != null)
+        {
+            temp = temp.next;
+        }
+        temp.next = head;
+        temp = head;
+        for(int i = 1; i < n-k; i++)
+        {
+            temp = temp.next;
+        }
+        head = temp.next;
+        temp.next = null;
         return head;
     }
 }
